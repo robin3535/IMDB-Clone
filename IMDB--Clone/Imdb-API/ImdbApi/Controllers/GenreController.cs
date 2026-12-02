@@ -1,5 +1,4 @@
 ﻿using System;
-using ImdbApi.Exceptions;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
 using ImdbApi.Services.Interfaces;
@@ -25,59 +24,25 @@ namespace ImdbApi.Controllers
         [HttpGet("{id}")]
         public IActionResult GetGenreById([FromRoute] int id)
         {
-            try
-            {
-                return Ok(_genreService.Get(id));
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            return Ok(_genreService.Get(id));
         }
         [HttpPost("")]
         public IActionResult AddGenre([FromBody] GenreRequest genreRq)
         {
-            try
-            {
-                var id = _genreService.Create(genreRq);
-                return CreatedAtAction(nameof(GetGenreById), new { Id = id}, new { Id = id });
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-           
+            var id = _genreService.Create(genreRq);
+            return CreatedAtAction(nameof(GetGenreById), new { Id = id}, new { Id = id });
         }
         [HttpPut("{id}")]
         public IActionResult UpdateGenre([FromBody] GenreRequest genreRq,[FromRoute]int id)
         {
-            try
-            {
-                _genreService.Update(genreRq,id);
-                return Ok("Updated Succesfully.");
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            _genreService.Update(genreRq,id);
+            return Ok("Updated Succesfully.");
         }   
         [HttpDelete("{id}")]
         public IActionResult DeleteGenre([FromRoute] int id)
         {
-            try
-            {
-                _genreService.Delete(id);
-                return Ok("Deleted Successfully.");
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-
+            _genreService.Delete(id);
+            return Ok("Deleted Successfully.");
         }
     }
 }

@@ -2,7 +2,6 @@
 using System.Reflection.Metadata.Ecma335;
 using Firebase.Storage;
 using System.Threading.Tasks;
-using ImdbApi.Exceptions;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
 using ImdbApi.Services.Interfaces;
@@ -34,69 +33,24 @@ namespace ImdbApi.Controllers
         [HttpGet("{id}")]
         public IActionResult GetMovieById([FromRoute] int id)
         {
-            try
-            {
-                return Ok(_movieService.Get(id));
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-
+            return Ok(_movieService.Get(id));
         }
         [HttpGet("{movieId}/actors")]
         public IActionResult GetActorsByMovieId([FromRoute] int movieId)
         {
-            try
-            {
-                return Ok(_actorService.GetActorByMovieId(movieId));
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            return Ok(_actorService.GetActorByMovieId(movieId));
         }
         [HttpPost("")]
         public IActionResult AddMovie([FromBody] MovieRequest rmovie)
         {
-            try
-            {
-                var id = _movieService.Create(rmovie);
-                return CreatedAtAction(nameof(GetMovieById), new { Id = id }, new { Id = id });
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (InvalidFieldValueException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            var id = _movieService.Create(rmovie);
+            return CreatedAtAction(nameof(GetMovieById), new { Id = id }, new { Id = id });
         }
         [HttpPut("{id}")]
         public IActionResult UpdateMovie([FromBody] MovieRequest movie, [FromRoute] int id)
         {
-            try
-            {
-                _movieService.Update(movie, id);
-                return Ok("Updated Succesfully.");
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (InvalidFieldValueException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            _movieService.Update(movie, id);
+            return Ok("Updated Succesfully.");
         }
         [HttpPost("upload/{name}")]
         public async Task<IActionResult> UploadFile(IFormFile file, [FromRoute] string name)
@@ -115,16 +69,8 @@ namespace ImdbApi.Controllers
         [HttpDelete("{id}")]
         public IActionResult DeleteMovie([FromRoute] int id)
         {
-            try
-            {
-                _movieService.Delete(id);
-                return Ok("Deleted Successfully.");
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-
+            _movieService.Delete(id);
+            return Ok("Deleted Successfully.");
         }
         // [HttpGet("Search")]
         // public IActionResult SearchMovie([FromQuery] string name, [FromQuery] string genre)

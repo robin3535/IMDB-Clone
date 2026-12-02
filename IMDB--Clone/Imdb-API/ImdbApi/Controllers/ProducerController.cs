@@ -1,5 +1,4 @@
 ﻿using System;
-using ImdbApi.Exceptions;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
 using ImdbApi.Services.Interfaces;
@@ -20,71 +19,30 @@ namespace ImdbApi.Controllers
         [HttpGet("")]
         public IActionResult GetProducers()
         {
-                return Ok(_producerService.Get());
+            return Ok(_producerService.Get());
         }
         [HttpGet("{id}")]
         public IActionResult GetProducerById([FromRoute] int id)
         {
-            try
-            {
-                return Ok(_producerService.Get(id));
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
-            
+            return Ok(_producerService.Get(id));
         }
         [HttpPost("")]
         public IActionResult AddProducer([FromBody] ProducerRequest producerRq)
         {
-            try
-            {
-                var id = _producerService.Create(producerRq);
-                return CreatedAtAction(nameof(GetProducerById), new { Id = id }, new { Id = id });
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (InvalidFieldValueException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            var id = _producerService.Create(producerRq);
+            return CreatedAtAction(nameof(GetProducerById), new { Id = id }, new { Id = id });
         }
         [HttpPut("{id}")]
-        public IActionResult UpdateProducer([FromBody] ProducerRequest producerRq,[FromRoute]int id)
+        public IActionResult UpdateProducer([FromBody] ProducerRequest producerRq, [FromRoute] int id)
         {
-            try
-            {
-                _producerService.Update(producerRq, id);
-                return Ok("Updated Succesfully.");
-            }
-            catch (FieldValueNullException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (InvalidFieldValueException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            _producerService.Update(producerRq, id);
+            return Ok("Updated Succesfully.");
         }
         [HttpDelete("{id}")]
         public IActionResult DeleteProducer([FromRoute] int id)
         {
-            try
-            {
-                _producerService.Delete(id);
-                return Ok("Deleted Successfully.");
-            }
-            catch (RecordNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            _producerService.Delete(id);
+            return Ok("Deleted Successfully.");
         }
     }
 }

@@ -19,6 +19,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi;
 using ImdbApi.Filters;
 using ImdbApi.Common;
+using ImdbApi.Exceptions;
 
 namespace ImdbApi
 {
@@ -50,6 +51,8 @@ namespace ImdbApi
             {
                 options.Filters.Add<ResponseWrappingResultFilter>();
             });
+            services.AddProblemDetails();
+            services.AddExceptionHandler<AppExceptionHandler>();
             services.AddSwaggerGen(c =>
                         {
                             c.SwaggerDoc("v1", new OpenApiInfo { Title = "ImdbApi", Version = "v1" });
@@ -66,9 +69,10 @@ namespace ImdbApi
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            app.UseExceptionHandler();
+
             if (env.IsDevelopment())
             {
-                app.UseDeveloperExceptionPage();
                 app.UseSwagger();
                 app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "ImdbApi v1"));
             }
