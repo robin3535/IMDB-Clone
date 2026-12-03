@@ -12,6 +12,6 @@ namespace ImdbApi.Repository.Interfaces
         IEnumerable<Genre> GetGenreByMovieId(int movieId);
         int Create(GenreRequest genre);
         void Delete(int id);
-        void Update(GenreRequest genre,int id);
+        void Update(GenreRequest genre, int id);
     }
 }

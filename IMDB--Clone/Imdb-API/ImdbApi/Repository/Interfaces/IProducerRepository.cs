@@ -11,6 +11,6 @@ namespace ImdbApi.Repository.Interfaces
         void Delete(int id);
         IEnumerable<Producer> Get();
         Producer Get(int id);
-        void Update(ProducerRequest producer,int id);
+        void Update(ProducerRequest producer, int id);
     }
 }

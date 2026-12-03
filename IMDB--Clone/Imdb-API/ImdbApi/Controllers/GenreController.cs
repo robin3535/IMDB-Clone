@@ -30,14 +30,14 @@ namespace ImdbApi.Controllers
         public IActionResult AddGenre([FromBody] GenreRequest genreRq)
         {
             var id = _genreService.Create(genreRq);
-            return CreatedAtAction(nameof(GetGenreById), new { Id = id}, new { Id = id });
+            return CreatedAtAction(nameof(GetGenreById), new { Id = id }, new { Id = id });
         }
         [HttpPut("{id}")]
-        public IActionResult UpdateGenre([FromBody] GenreRequest genreRq,[FromRoute]int id)
+        public IActionResult UpdateGenre([FromBody] GenreRequest genreRq, [FromRoute] int id)
         {
-            _genreService.Update(genreRq,id);
+            _genreService.Update(genreRq, id);
             return Ok("Updated Succesfully.");
-        }   
+        }
         [HttpDelete("{id}")]
         public IActionResult DeleteGenre([FromRoute] int id)
         {

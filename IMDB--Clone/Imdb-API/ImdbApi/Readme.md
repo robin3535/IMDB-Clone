@@ -7,5 +7,3 @@
 # Sealed class, Abstract class, Interfaces
 # Deep copy and shallow copy
 # Boxing and Unboxing
-
-

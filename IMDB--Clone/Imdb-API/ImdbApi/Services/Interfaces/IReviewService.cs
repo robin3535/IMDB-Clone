@@ -9,8 +9,9 @@ namespace ImdbApi.Services.Interfaces
     {
         IEnumerable<ReviewResponse> GetReviewsByMovieId(int movieId);
         ReviewResponse Get(int id);
-        int Create(ReviewRequest review,int movieId);
-        void Update(ReviewRequest review,int id);
+        int Create(ReviewRequest review, int movieId);
+        void Update(ReviewRequest review, int id);
         void Delete(int id);
+        int MovieAvgRating(int movieId);
     }
 }

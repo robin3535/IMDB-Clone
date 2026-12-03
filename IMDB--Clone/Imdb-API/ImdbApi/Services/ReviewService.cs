@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using ImdbApi.Exceptions;
@@ -14,14 +15,17 @@ namespace ImdbApi.Services
     public class ReviewService : IReviewService
     {
         private readonly IReviewRepository _reviewRepository;
-        private readonly IMovieService _movieService;
+        private readonly IMovieRepository _movieRepository;
         private readonly IMapper _mapper;
 
-        public ReviewService(IReviewRepository reviewRepository,IMapper mapper, IMovieService movieService)
+        public ReviewService(
+            IReviewRepository reviewRepository,
+            IMapper mapper,
+            IMovieRepository movieRepository)
         {
             _reviewRepository = reviewRepository;
             _mapper = mapper;
-            _movieService = movieService;
+            _movieRepository = movieRepository;
         }
         public IEnumerable<ReviewResponse> GetReviewsByMovieId(int movieId)
         {
@@ -36,22 +40,18 @@ namespace ImdbApi.Services
             }
             return _mapper.Map<ReviewResponse>(_reviewRepository.Get(id));
         }
-        public int Create(ReviewRequest reviewRq,int movieId)
+        public int Create(ReviewRequest reviewRq, int movieId)
         {
-            try
-            {
-                var Movie = _movieService.Get(movieId);
-                if (Validate(reviewRq))
-                {
-                    return _reviewRepository.Create(reviewRq, movieId);
-                }
-                return 0;
-            }
-            catch (RecordNotFoundException)
+            if (_movieRepository.Get(movieId) == null)
             {
                 throw new RecordNotFoundException("No Movie found with Id=" + movieId);
             }
-           
+
+            if (Validate(reviewRq))
+            {
+                return _reviewRepository.Create(reviewRq, movieId);
+            }
+            return 0;
         }
         public void Delete(int id)
         {
@@ -67,15 +67,26 @@ namespace ImdbApi.Services
             {
                 throw new RecordNotFoundException("No Review found with id= " + id);
             }
-            if (Validate(reviewRq)) { _reviewRepository.Update(reviewRq,id);}
-            
+            _reviewRepository.Update(reviewRq, id);
         }
-        public bool Validate(ReviewRequest review) {
+        public bool Validate(ReviewRequest review)
+        {
             if (string.IsNullOrEmpty(review.Message))
             {
                 throw new FieldValueNullException("Message cannot be empty.");
             }
             return true;
+        }
+
+        public int MovieAvgRating(int movieId)
+        {
+            int avgRating = (int)Math.Round(
+                GetReviewsByMovieId(movieId)
+                    .Select(x => x.Rating)
+                    .DefaultIfEmpty(0)
+                    .Average(),
+                MidpointRounding.AwayFromZero);
+            return avgRating;
         }
     }
 }

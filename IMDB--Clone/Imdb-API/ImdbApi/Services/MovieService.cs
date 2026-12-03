@@ -21,15 +21,18 @@ namespace ImdbApi.Services
         private readonly IActorService _actorService;
         private readonly IProducerService _producerService;
         private readonly IGenreService _genreService;
+
+        private readonly IReviewService _reviewService;
         private readonly IMapper _mapper;
 
         public MovieService(IMovieRepository movieRepository,
-            IActorService actorService, IProducerService producerService, IGenreService genreService, IMapper mapper)
+            IActorService actorService, IProducerService producerService, IGenreService genreService, IReviewService reviewService, IMapper mapper)
         {
             _movieRepository = movieRepository;
             _actorService = actorService;
             _producerService = producerService;
             _genreService = genreService;
+            _reviewService = reviewService;
             _mapper = mapper;
         }
         public PagedResponse<MovieResponse> Get(MovieQueryFilter filter)
@@ -49,8 +52,8 @@ namespace ImdbApi.Services
                 Producer = _mapper.Map<ProducerResponse>(_producerService.Get(movie.ProducerId)),
                 Actors = _mapper.Map<List<ActorResponse>>(_actorService.GetActorByMovieId(movie.Id)),
                 Genres = _mapper.Map<List<GenreResponse>>(_genreService.GetGenreByMovieId(movie.Id)),
-                CoverImage = movie.CoverImage
-
+                CoverImage = movie.CoverImage,
+                Rating = _reviewService.MovieAvgRating(movie.Id)
             });
             var response = new PagedResponse<MovieResponse>()
             {
