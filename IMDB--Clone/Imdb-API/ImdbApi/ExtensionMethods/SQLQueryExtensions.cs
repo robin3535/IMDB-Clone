@@ -1,7 +1,7 @@
 using System;
 using Dapper;
 
-namespace ImdbApi.Common
+namespace ImdbApi.ExtensionMethods
 {
     public static class SQLQueryExtensions
     {

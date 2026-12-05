@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Reflection.Metadata.Ecma335;
 using Firebase.Storage;
 using System.Threading.Tasks;
-using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
 using ImdbApi.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
 using ImdbApi.Common;
 
 namespace ImdbApi.Controllers

@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Threading;
-using System.Threading.Tasks;
 using Dapper;
-using ImdbApi.Models.ResponseModel;
 using Microsoft.Data.SqlClient;
 
 namespace ImdbApi.Repository

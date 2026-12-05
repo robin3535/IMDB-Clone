@@ -2,19 +2,15 @@
 using ImdbApi.Models;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using ImdbApi.Repository.Interfaces;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
 
 namespace ImdbApi.Repository
 {
-    public class ActorRepository : BaseRepository<Actor>,IActorRepository
+    public class ActorRepository : BaseRepository<Actor>, IActorRepository
     {
         public ActorRepository(IOptions<ConnectionString> connectionString) : base(connectionString.Value.IMDBDB)
         {
@@ -60,29 +56,30 @@ WHERE
         }
         public int Create(ActorRequest actorRq)
         {
-            return Create("usp_insert_actor", 
-                new {
+            return Create("usp_insert_actor",
+                new
+                {
                     chvName = actorRq.Name,
                     txtBio = actorRq.Bio,
                     dtDOB = actorRq.DOB,
                     chrSex = actorRq.Gender
                 });
         }
-        public void Update(ActorRequest actorRq,int id)
+        public void Update(ActorRequest actorRq, int id)
         {
             Update("usp_update_actor",
               new
               {
-                    intId = id,
-                    chvName = actorRq.Name,
-                    txtBio = actorRq.Bio,
-                    dtDOB = actorRq.DOB,
-                    chrSex = actorRq.Gender,
-                    dtmUpdateAt = DateTime.Now
+                  intId = id,
+                  chvName = actorRq.Name,
+                  txtBio = actorRq.Bio,
+                  dtDOB = actorRq.DOB,
+                  chrSex = actorRq.Gender,
+                  dtmUpdateAt = DateTime.Now
               });
         }
         public void Delete(int id)
-        { 
+        {
             Delete("usp_delete_actor", new
             {
                 intId = id

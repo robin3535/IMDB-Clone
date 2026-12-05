@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using ImdbApi.Repository.Interfaces;
 using Microsoft.Extensions.Options;
 

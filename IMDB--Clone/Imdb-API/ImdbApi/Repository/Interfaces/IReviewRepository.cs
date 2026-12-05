@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 
 namespace ImdbApi.Repository.Interfaces
 {

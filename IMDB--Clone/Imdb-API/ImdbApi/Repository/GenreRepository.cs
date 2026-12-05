@@ -1,19 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using ImdbApi.Repository.Interfaces;
 using Microsoft.Extensions.Options;
 
 namespace ImdbApi.Repository
 {
-    public class GenreRepository : BaseRepository<Genre>,IGenreRepository
+    public class GenreRepository : BaseRepository<Genre>, IGenreRepository
     {
         public GenreRepository(IOptions<ConnectionString> connectionString) : base(connectionString.Value.IMDBDB)
         {
-            
+
         }
         public IEnumerable<Genre> Get()
         {
@@ -31,7 +29,7 @@ SELECT [Id],
        [Name]
 FROM   [Foundation].[Genres] (NOLOCK)
 WHERE Id=@Id";
-            return Get(query,new {Id = id});
+            return Get(query, new { Id = id });
         }
         public IEnumerable<Genre> GetGenreByMovieId(int movieId)
         {
@@ -49,7 +47,7 @@ WHERE
         }
         public int Create(GenreRequest genreRq)
         {
-            
+
             return Create("usp_insert_genre",
                 new
                 {
@@ -57,7 +55,7 @@ WHERE
                 });
 
         }
-        public void Update(GenreRequest genreRq,int id)
+        public void Update(GenreRequest genreRq, int id)
         {
             Update("usp_update_genre",
                 new

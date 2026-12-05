@@ -1,16 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Net.NetworkInformation;
 using Dapper;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using ImdbApi.Repository.Interfaces;
 using Microsoft.Extensions.Options;
 using ImdbApi.Common;
-using static System.Net.Mime.MediaTypeNames;
+using ImdbApi.ExtensionMethods;
 
 namespace ImdbApi.Repository
 {

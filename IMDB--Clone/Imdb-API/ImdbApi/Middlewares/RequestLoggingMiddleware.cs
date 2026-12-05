@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace ImdbApi.Common
+namespace ImdbApi.MiddleWares
 {
     public class RequestLoggingMiddleware
     {
@@ -44,6 +44,11 @@ namespace ImdbApi.Common
 
     public static class RequestLoggingExtension
     {
+        /// <summary>
+        /// Adds the request logging middleware to the application's request pipeline.
+        /// </summary>
+        /// <param name="app">The application builder used to configure the request pipeline.</param>
+        /// <returns>The application builder.</returns>
         public static IApplicationBuilder UseRequestLoggingMiddleWare(this IApplicationBuilder app)
         {
             return app.UseMiddleware<RequestLoggingMiddleware>();

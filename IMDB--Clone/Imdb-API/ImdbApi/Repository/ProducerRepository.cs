@@ -1,20 +1,17 @@
 ﻿using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using ImdbApi.Repository.Interfaces;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
 
 namespace ImdbApi.Repository
 {
-    public class ProducerRepository :BaseRepository<Producer>, IProducerRepository
+    public class ProducerRepository : BaseRepository<Producer>, IProducerRepository
     {
         public ProducerRepository(IOptions<ConnectionString> connectionString) : base(connectionString.Value.IMDBDB)
         {
-            
+
         }
         public IEnumerable<Producer> Get()
         {
@@ -49,9 +46,9 @@ FROM   [Foundation].[Producers] (NOLOCK) WHERE Id = @Id";
                   chrSex = producerRq.Gender
               });
         }
-        public void Update(ProducerRequest producerRq,int id)
+        public void Update(ProducerRequest producerRq, int id)
         {
-            
+
             Update("usp_update_producer",
               new
               {

@@ -1,8 +1,5 @@
-﻿using System;
-using ImdbApi.Models.DB;
-using ImdbApi.Models.RequestModel;
+﻿using ImdbApi.Models.RequestModel;
 using ImdbApi.Services.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ImdbApi.Controllers

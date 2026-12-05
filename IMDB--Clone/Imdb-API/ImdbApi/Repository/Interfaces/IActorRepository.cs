@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
-using ImdbApi.Models.ResponseModel;
 using Microsoft.AspNetCore.JsonPatch;
 
 namespace ImdbApi.Repository.Interfaces

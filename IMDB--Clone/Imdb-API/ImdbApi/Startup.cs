@@ -20,6 +20,7 @@ using Microsoft.OpenApi;
 using ImdbApi.Filters;
 using ImdbApi.Common;
 using ImdbApi.Exceptions;
+using ImdbApi.ExtensionMethods;
 
 namespace ImdbApi
 {
@@ -69,6 +70,7 @@ namespace ImdbApi
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            // Catch downstream exceptions
             app.UseExceptionHandler();
 
             if (env.IsDevelopment())
@@ -80,7 +82,7 @@ namespace ImdbApi
             // Redirects HTTP requests to HTTPS.
             app.UseHttpsRedirection();
 
-            //Enable the routing 
+            // Enable the routing - Match request to endpoint
             app.UseRouting();
 
             // Controls cross-origin request access for browser-based clients.
@@ -91,7 +93,7 @@ namespace ImdbApi
             app.UseAuthentication();
 
             // “What are you allowed to do?” - checking permissions.
-            // 403 Forbidden - authenticated but not authorized (valid token, wrong permissions)
+            // 403 Forbidden - authenticated but not authorized (valid token but wrong permissions)
             app.UseAuthorization();
 
             // Custom Middleware
