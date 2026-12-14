@@ -40,21 +40,7 @@ namespace ImdbApi.Services
 
             var recordCount = _movieRepository.GetRecordCount();
             IEnumerable<Movie> movies = _movieRepository.Get(filter);
-            IEnumerable<MovieResponse> movieResponses = movies.Select(movie => new MovieResponse()
-            {
-
-                Id = movie.Id,
-                Name = movie.Name,
-                Yor = movie.Yor,
-                Plot = movie.Plot,
-                Language = movie.Language,
-                Profit = movie.Profit,
-                Producer = _mapper.Map<ProducerResponse>(_producerService.Get(movie.ProducerId)),
-                Actors = _mapper.Map<List<ActorResponse>>(_actorService.GetActorByMovieId(movie.Id)),
-                Genres = _mapper.Map<List<GenreResponse>>(_genreService.GetGenreByMovieId(movie.Id)),
-                CoverImage = movie.CoverImage,
-                Rating = _reviewService.MovieAvgRating(movie.Id)
-            });
+            IEnumerable<MovieResponse> movieResponses = movies.Select(MapToMovieResponse);
             var response = new PagedResponse<MovieResponse>()
             {
                 Data = movieResponses.ToList(),
@@ -73,19 +59,7 @@ namespace ImdbApi.Services
                 throw new RecordNotFoundException("No Movie found with id= " + id);
             }
             var movie = _movieRepository.Get(id);
-            var movieResponse = new MovieResponse()
-            {
-                Id = movie.Id,
-                Name = movie.Name,
-                Yor = movie.Yor,
-                Plot = movie.Plot,
-                Language = movie.Language,
-                Profit = movie.Profit,
-                Producer = _mapper.Map<ProducerResponse>(_producerService.Get(movie.ProducerId)),
-                Actors = _mapper.Map<List<ActorResponse>>(_actorService.GetActorByMovieId(movie.Id)),
-                Genres = _mapper.Map<List<GenreResponse>>(_genreService.GetGenreByMovieId(movie.Id)),
-                CoverImage = movie.CoverImage
-            };
+            var movieResponse = MapToMovieResponse(movie);
             return movieResponse;
         }
         public int Create(MovieRequest movie)
@@ -114,6 +88,66 @@ namespace ImdbApi.Services
             {
                 _movieRepository.Update(movie, id);
             }
+        }
+
+        public IList<MovieResponse> RecommendMovies(int movieId, int limit = 5)
+        {
+            var targetMovie = _movieRepository.Get(movieId);
+            if (targetMovie == null)
+            {
+                throw new RecordNotFoundException("No Movie found with id= " + movieId);
+            }
+
+            if (limit <= 0)
+            {
+                limit = 5;
+            }
+
+            var recordCount = _movieRepository.GetRecordCount();
+            var movies = _movieRepository.Get(new MovieQueryFilter
+            {
+                PageNumber = 1,
+                PageSize = recordCount > 0 ? recordCount : limit
+            }).ToList();
+
+            var target = movies
+                .Where(movie => movie.Id == movieId)
+                .Select(MapToMovieResponse)
+                .FirstOrDefault() ?? MapToMovieResponse(targetMovie);
+
+            var targetGenreIds = target.Genres?.Select(genre => genre.Id).ToHashSet()
+                ?? new HashSet<int>();
+            var targetActorIds = target.Actors?.Select(actor => actor.Id).ToHashSet()
+                ?? new HashSet<int>();
+
+            var recommendations = movies
+                .Where(movie => movie.Id != movieId)
+                .Select(movie =>
+                {
+                    var response = MapToMovieResponse(movie);
+                    var genreIds = response.Genres?.Select(genre => genre.Id).ToHashSet()
+                        ?? new HashSet<int>();
+                    var actorIds = response.Actors?.Select(actor => actor.Id).ToHashSet()
+                        ?? new HashSet<int>();
+
+                    var score = targetGenreIds.Count(genreIds.Contains) * 10
+                        + targetActorIds.Count(actorIds.Contains)
+                        + (target.Producer?.Id == response.Producer?.Id ? 1 : 0);
+
+                    return new
+                    {
+                        Movie = response,
+                        Score = score
+                    };
+                })
+                .OrderByDescending(item => item.Score)
+                .ThenByDescending(item => item.Movie.Rating)
+                .ThenByDescending(item => item.Movie.Profit)
+                .ThenBy(item => item.Movie.Id)
+                .Take(limit)
+                .Select(item => item.Movie);
+
+            return recommendations.ToList();
         }
         public bool Validate(MovieRequest movie)
         {
@@ -158,6 +192,24 @@ namespace ImdbApi.Services
                 throw new InvalidFieldValueException("Invalid Year of release.");
             }
             return true;
+        }
+        private MovieResponse MapToMovieResponse(Movie movie)
+        {
+            return new MovieResponse()
+            {
+
+                Id = movie.Id,
+                Name = movie.Name,
+                Yor = movie.Yor,
+                Plot = movie.Plot,
+                Language = movie.Language,
+                Profit = movie.Profit,
+                Producer = _mapper.Map<ProducerResponse>(_producerService.Get(movie.ProducerId)),
+                Actors = _mapper.Map<List<ActorResponse>>(_actorService.GetActorByMovieId(movie.Id)),
+                Genres = _mapper.Map<List<GenreResponse>>(_genreService.GetGenreByMovieId(movie.Id)),
+                CoverImage = movie.CoverImage,
+                Rating = _reviewService.MovieAvgRating(movie.Id)
+            };
         }
     }
 }

@@ -13,5 +13,6 @@ namespace ImdbApi.Services.Interfaces
         int Create(MovieRequest movie);
         void Update(MovieRequest movie, int id);
         void Delete(int id);
+        IList<MovieResponse> RecommendMovies(int movieId, int limit = 5);
     }
 }

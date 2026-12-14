@@ -69,6 +69,12 @@ namespace ImdbApi.Controllers
             _movieService.Delete(id);
             return Ok("Deleted Successfully.");
         }
+
+        [HttpGet("{movieId}/recommendation")]
+        public IActionResult RecommendMovies([FromRoute] int movieId, [FromQuery] int limit = 5)
+        {
+            return Ok(_movieService.RecommendMovies(movieId, limit));
+        }
         // [HttpGet("Search")]
         // public IActionResult SearchMovie([FromQuery] string name, [FromQuery] string genre)
         // {

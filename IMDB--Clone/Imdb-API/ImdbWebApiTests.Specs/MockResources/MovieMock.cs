@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ImdbApi.Common;
 using ImdbApi.Models.DB;
 using ImdbApi.Models.RequestModel;
 using ImdbApi.Models.ResponseModel;
@@ -41,7 +42,7 @@ namespace ImdbWebApiTests.Specs.MockResources
 
         public static void MockGet()
         {
-           MovieRepoMock.Setup(x => x.Get()).Returns(Movies);
+           MovieRepoMock.Setup(x => x.Get(It.IsAny<MovieQueryFilter>())).Returns(Movies);
         }
         public static void MockGetById()
         {
